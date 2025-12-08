@@ -28,7 +28,7 @@ jobs:
       - name: Build and push Backend
         uses: docker/build-push-action@v5
         with:
-          context: backend
+          context: "{{defaultContext}}:backend"
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/needful-backend:latest
@@ -38,7 +38,7 @@ jobs:
       - name: Build and push Frontend
         uses: docker/build-push-action@v5
         with:
-          context: frontend
+          context: "{{defaultContext}}:frontend"
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/needful-frontend:latest
