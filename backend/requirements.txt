@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-instrumentation-fastapi
+opentelemetry-instrumentation-sqlalchemy
+opentelemetry-exporter-prometheus
+faker
+pandas
+numpy
+sqlalchemy
+psycopg2-binary
+requests

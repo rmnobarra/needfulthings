@@ -1,0 +1,40 @@
+# General
+.DS_Store
+.idea/
+.vscode/
+*.log
+*.sqlite3
+*.db
+
+# Python / Backend
+backend/venv/
+backend/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+backend/.pytest_cache/
+backend/.coverage
+backend/htmlcov/
+backend/.env
+
+# Node / Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# Data & Generated Files
+backend/data/sales_history.csv
+frontend/public/images/*.jpg
+frontend/public/images/*.png
+
+# Docker Volumes (if mounted locally)
+postgres_data/

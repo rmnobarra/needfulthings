@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: needful-backend
+  labels:
+    app: needful-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: needful-backend
+  template:
+    metadata:
+      labels:
+        app: needful-backend
+    spec:
+      containers:
+      - name: backend
+        image: needful-backend:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+        env:
+        - name: OTEL_SERVICE_NAME
+          value: "needful-backend"
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: needful-frontend
+  labels:
+    app: needful-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: needful-frontend
+  template:
+    metadata:
+      labels:
+        app: needful-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: needful-frontend:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NEXT_PUBLIC_API_URL
+          value: "http://needful-backend:8000" # Internal DNS for SSR, but client needs external. 
+          # For demo, client side fetch uses localhost:8000 (port-forward) or LoadBalancer IP.
