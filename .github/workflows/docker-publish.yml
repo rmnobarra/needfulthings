@@ -21,12 +21,14 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      - name: Debug - List files
+        run: ls -R
+
       # --- BACKEND ---
       - name: Build and push Backend
         uses: docker/build-push-action@v5
         with:
           context: backend
-          file: backend/Dockerfile
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/needful-backend:latest
@@ -37,7 +39,6 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: frontend
-          file: frontend/Dockerfile
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/needful-frontend:latest
