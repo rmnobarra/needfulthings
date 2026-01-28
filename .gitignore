@@ -6,6 +6,10 @@
 *.sqlite3
 *.db
 
+# Root environment files (contains sensitive keys)
+.env
+.env.local
+
 # Python / Backend
 backend/venv/
 backend/__pycache__/

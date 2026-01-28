@@ -1,10 +1,7 @@
 fastapi
 uvicorn
-opentelemetry-api
-opentelemetry-sdk
-opentelemetry-instrumentation-fastapi
-opentelemetry-instrumentation-sqlalchemy
-opentelemetry-exporter-prometheus
+newrelic
+python-dotenv
 faker
 pandas
 numpy

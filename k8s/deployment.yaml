@@ -21,8 +21,18 @@ spec:
         ports:
         - containerPort: 8000
         env:
-        - name: OTEL_SERVICE_NAME
+        - name: NEW_RELIC_LICENSE_KEY
+          valueFrom:
+            secretKeyRef:
+              name: newrelic-secret
+              key: license-key
+        - name: NEW_RELIC_APP_NAME
           value: "needful-backend"
+        - name: NEW_RELIC_LOG_LEVEL
+          value: "info"
+        - name: NEW_RELIC_DISTRIBUTED_TRACING_ENABLED
+          value: "true"
+        command: ["newrelic-admin", "run-program", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
         resources:
           requests:
             cpu: "100m"
@@ -55,5 +65,5 @@ spec:
         - containerPort: 3000
         env:
         - name: NEXT_PUBLIC_API_URL
-          value: "http://needful-backend:8000" # Internal DNS for SSR, but client needs external. 
+          value: "http://needful-backend:8000" # Internal DNS for SSR, but client needs external.
           # For demo, client side fetch uses localhost:8000 (port-forward) or LoadBalancer IP.
